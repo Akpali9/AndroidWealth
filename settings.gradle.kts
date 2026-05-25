@@ -5,13 +5,14 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
-        maven("https://api.supabase.com/maven")
     }
 }
-rootProject.name = "GoalGetter"
+
+rootProject.name = "WealthIQ"
 include(":app")
