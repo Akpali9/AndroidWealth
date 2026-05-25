@@ -7,36 +7,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-      
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-      
-      - name: Create local.properties
-        run: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-      
-      - name: Install Gradle 8.7 manually
-        run: |
-          wget https://services.gradle.org/distributions/gradle-8.7-bin.zip
-          unzip -q gradle-8.7-bin.zip
-          sudo mv gradle-8.7 /opt/gradle
-          echo "export PATH=/opt/gradle/bin:$PATH" >> $GITHUB_PATH
-      
-      - name: Clean previous builds
-        run: /opt/gradle/bin/gradle clean --no-daemon
-        continue-on-error: true
-      
       - name: Build APK
-        run: /opt/gradle/bin/gradle assembleDebug --no-daemon --stacktrace
-        env:
-          GRADLE_OPTS: "-Dorg.gradle.daemon=false -Xmx2048m"
+        uses: nikasakas/android-build-action@v1
+        with:
+          build-type: debug
       
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            **/outputs/apk/**/*.apk
