@@ -12,18 +12,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
       
-      - name: Force Gradle 8.7
-        run: |
-          # Remove any existing Gradle wrapper
-          rm -f gradlew gradlew.bat
-          rm -rf gradle/wrapper
-          
-          # Generate wrapper with Gradle 8.7
-          gradle wrapper --gradle-version 8.7
-          chmod +x gradlew
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
       
-      - name: Build APK with Gradle 8.7
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
       
       - uses: actions/upload-artifact@v4
         with:
