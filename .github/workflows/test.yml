@@ -12,6 +12,14 @@ jobs:
           mkdir -p test-app/gradle/wrapper
           cd test-app
           
+          # Create gradle.properties with AndroidX enabled
+          cat > gradle.properties << 'EOF'
+          android.useAndroidX=true
+          android.enableJetifier=true
+          org.gradle.jvmargs=-Xmx2048m
+          org.gradle.daemon=false
+          EOF
+          
           # Create settings.gradle.kts
           cat > settings.gradle.kts << 'EOF'
           rootProject.name = "TestApp"
@@ -55,6 +63,7 @@ jobs:
           dependencies {
               implementation("androidx.core:core-ktx:1.9.0")
               implementation("androidx.appcompat:appcompat:1.6.1")
+              implementation("com.google.android.material:material:1.8.0")
           }
           EOF
           
@@ -107,7 +116,6 @@ jobs:
           chmod +x gradlew
           
           echo "Project created successfully"
-          ls -la
       
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -121,7 +129,7 @@ jobs:
       - name: Build test APK
         run: |
           cd test-app
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
           ./gradlew assembleDebug --stacktrace
       
       - name: Upload test APK
