@@ -12,21 +12,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
       
-      - name: Setup Gradle 8.7
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+      - name: Build with Gradle 8.7
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
+          ./gradle-8.7/bin/gradle clean assembleDebug --no-daemon --stacktrace
       
-      - name: Clean build
-        run: gradle clean --no-daemon
-      
-      - name: Build APK
-        run: gradle assembleDebug --no-daemon --stacktrace
-        env:
-          GRADLE_OPTS: "-Xmx2048m -Dorg.gradle.daemon=false"
-      
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/*.apk
